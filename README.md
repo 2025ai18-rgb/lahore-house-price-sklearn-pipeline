@@ -3,7 +3,7 @@
 An end-to-end scikit-learn pipeline that predicts the sale price (PKR) of houses in Lahore.
 It combines preprocessing and a model in one `Pipeline`, uses cross-validated hyperparameter
 search, and is evaluated once on a held-out test set.
-
+**Live web app:** [Lahore House Price Predictor](https://lahore-house-price-sklearn-pipeline-nu75hzcysegcempra3cos2.streamlit.app/)
 ## Dataset
 - **Source:** "House Price Prediction Zameen.com dataset" (Kaggle), file `zameen-updated.csv`
   (168,446 listings across Pakistan, 20 columns). [kaggle dataset] (https://www.kaggle.com/datasets/howisusmanali/house-price-prediction-zameencom-dataset)
