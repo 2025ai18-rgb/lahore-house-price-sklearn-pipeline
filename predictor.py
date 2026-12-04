@@ -3,7 +3,10 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
-MODEL_PATH = Path(__file__).parent / "project2_outputs" / "house_price_pipeline.joblib"
+BASE = Path(__file__).parent
+# model/plots live in project2_outputs/ if that folder exists, otherwise next to this file
+OUT_DIR = BASE / "project2_outputs" if (BASE / "project2_outputs").exists() else BASE
+MODEL_PATH = OUT_DIR / "house_price_pipeline.joblib"
 SQFT_PER_MARLA = 272.25
 SQFT_PER_KANAL = 5445.0   # 20 marla
 

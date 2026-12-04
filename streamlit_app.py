@@ -4,9 +4,9 @@ from pathlib import Path
 
 import streamlit as st
 
-from predictor import load_model, get_options, to_sqft, predict_price, format_pkr
+from Project2.predictor import OUT_DIR, load_model, get_options, to_sqft, predict_price, format_pkr
 
-OUT = Path(__file__).parent / "project2_outputs"
+OUT = OUT_DIR
 
 st.set_page_config(page_title="Lahore House Price Predictor", page_icon="🏠", layout="centered")
 
