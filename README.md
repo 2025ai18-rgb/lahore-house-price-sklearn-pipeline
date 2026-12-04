@@ -1,12 +1,14 @@
 # Lahore House Price Prediction: scikit-learn ML Pipeline (Project 2)
 
+**Live web app:** [Lahore House Price Predictor](https://lahore-house-price-sklearn-pipeline-nu75hzcysegcempra3cos2.streamlit.app/)
+
 An end-to-end scikit-learn pipeline that predicts the sale price (PKR) of houses in Lahore.
 It combines preprocessing and a model in one `Pipeline`, uses cross-validated hyperparameter
 search, and is evaluated once on a held-out test set.
-**Live web app:** [Lahore House Price Predictor](https://lahore-house-price-sklearn-pipeline-nu75hzcysegcempra3cos2.streamlit.app/)
+
 ## Dataset
 - **Source:** "House Price Prediction Zameen.com dataset" (Kaggle), file `zameen-updated.csv`
-  (168,446 listings across Pakistan, 20 columns). [kaggle dataset] (https://www.kaggle.com/datasets/howisusmanali/house-price-prediction-zameencom-dataset)
+  (168,446 listings across Pakistan, 20 columns). [kaggle dataset](https://www.kaggle.com/datasets/howisusmanali/house-price-prediction-zameencom-dataset)
 - **Note:** the dataset is about 4 years old, so prices reflect that period, not today's market.
 - **Filtering (`prepare_lahore.py`):** only listings with `city = Lahore` and `purpose = For Sale`
   were kept (41,427 rows). Area was converted to sq ft from `Area Size` and `Area Type`
@@ -67,7 +69,7 @@ and is not overfitted. The tuned models clearly beat both baselines.
 other models.
 
 ## Plots
-Saved in `project2_outputs/`:
+Created in `project2_outputs/` when the script runs (copies are included in this repo):
 - `pred_vs_actual.png`: predictions are close to the ideal line for most houses and fall below it for very expensive ones.
 - `residuals.png`: residuals are centred around zero, but spread out as price increases.
 - `feature_importance.png`: permutation importance on the test set. `area` is by far the most important feature, followed by `location` and `bedrooms`; `property_type` and `bathrooms` add very little.
@@ -76,10 +78,14 @@ Saved in `project2_outputs/`:
 ```
 py -m pip install -r requirements.txt
 py prepare_lahore.py                                   # needs zameen-updated.csv
-py project2_sklearn_pipeline.py --csv lahore_data.csv
+py project2_sklearn_pipeline.py --csv lahore_data.csv   # writes results to project2_outputs/
+py -m streamlit run streamlit_app.py                    # optional: run the web app locally
 ```
 
 ## Files
 - `prepare_lahore.py`: filters and cleans the raw Zameen.com data
 - `project2_sklearn_pipeline.py`: preprocessing, cross-validation, tuning, evaluation, plots, model saving
-- `project2_outputs/`: metrics, CV table, plots, and the saved pipeline (`house_price_pipeline.joblib`)
+- `streamlit_app.py` and `predictor.py`: Streamlit web app that loads the saved pipeline and predicts prices
+- `lahore_data.csv`: the cleaned Lahore dataset used for training
+- `house_price_pipeline.joblib`: the saved scikit-learn pipeline (preprocessing + model)
+- `cv_results.csv`, `test_metrics.json`, `feature_importance.png`, `pred_vs_actual.png`, `residuals.png`: results and plots
