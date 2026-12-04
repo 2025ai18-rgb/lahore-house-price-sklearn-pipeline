@@ -4,7 +4,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from Project2.predictor import OUT_DIR, load_model, get_options, to_sqft, predict_price, format_pkr
+from predictor import OUT_DIR, load_model, get_options, to_sqft, predict_price, format_pkr
 
 OUT = OUT_DIR
 
