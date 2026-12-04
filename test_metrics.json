@@ -1,0 +1,13 @@
+{
+  "winner": "GradientBoosting",
+  "test_rmse": 9271805.686991263,
+  "test_mae": 4410854.55574729,
+  "test_r2": 0.8117303430941053,
+  "test_mape_pct": 20.465571759410476,
+  "best_params": {
+    "model__regressor__subsample": 0.85,
+    "model__regressor__n_estimators": 400,
+    "model__regressor__max_depth": 3,
+    "model__regressor__learning_rate": 0.1
+  }
+}
