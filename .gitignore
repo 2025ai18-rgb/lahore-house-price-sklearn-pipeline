@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+
+# big raw dataset (download it from the Kaggle link in the README)
+zameen-updated.csv
