@@ -1,4 +1,4 @@
-"""Helper functions for the web app: load the trained pipeline and make predictions."""
+"""  Helper functions for the web app: load the trained pipeline and make predictions."""
 from pathlib import Path
 import joblib
 import pandas as pd
