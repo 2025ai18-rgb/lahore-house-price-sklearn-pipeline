@@ -9,14 +9,16 @@ Usage:
     python project2_sklearn_pipeline.py --db house_prices.db --table properties
     python project2_sklearn_pipeline.py --csv lahore_data.csv --area-unit marla
 """
+# Importing libraries required for data processing, model training, and file handling.
 import argparse, json, os, sqlite3, warnings
+# Importing NumPy, Pandas, and Joblib for numerical operations, data handling, and model saving.
 import numpy as np
 import pandas as pd
 import joblib
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-
+# Importing scikit-learn tools for data splitting, cross-validation, and hyperparameter tuning.
 from sklearn.model_selection import train_test_split, KFold, cross_validate, RandomizedSearchCV
 from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
 from sklearn.pipeline import Pipeline
@@ -27,7 +29,7 @@ from sklearn.linear_model import Ridge
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 from sklearn.inspection import permutation_importance
-
+# Ignoring unnecessary warning messages during execution.
 warnings.filterwarnings("ignore")
 SEED = 42
 OUT = "project2_outputs"
@@ -35,6 +37,7 @@ os.makedirs(OUT, exist_ok=True)
 
 
 # ----------------------------------------------------------------- 1. LOAD
+# Loading house price data from a CSV file or SQLite database.
 def load_data(db, table, csv=None, area_unit="sqft"):
     if csv:
         df = pd.read_csv(csv)
@@ -58,7 +61,7 @@ def load_data(db, table, csv=None, area_unit="sqft"):
     print(f"Loaded table '{table}': {df.shape}")
     return df
 
-
+# Cleaning the dataset by removing unnecessary columns and invalid price values.
 def prepare(df, target="price"):
     df = df.copy()
     df.columns = [c.strip().lower() for c in df.columns]
@@ -76,6 +79,7 @@ def prepare(df, target="price"):
 
 
 # --------------------------------------------------------- 2. PIPELINE PARTS
+# Separating numerical and categorical features and preparing them for the model.
 def build_preprocessor(X):
     num_cols = X.select_dtypes(include="number").columns.tolist()
     cat_cols = X.select_dtypes(exclude="number").columns.tolist()
@@ -87,14 +91,14 @@ def build_preprocessor(X):
                           ("oh", OneHotEncoder(handle_unknown="ignore"))]), cat_cols),
     ])
 
-
+# Creating a machine learning pipeline that combines preprocessing and the model.
 def make_pipeline(preprocessor, model):
     # log-transform the target (prices are right-skewed); predictions are
     # automatically converted back to PKR by TransformedTargetRegressor
     reg = TransformedTargetRegressor(regressor=model, func=np.log1p, inverse_func=np.expm1)
     return Pipeline([("prep", preprocessor), ("model", reg)])
 
-
+# Calculating Root Mean Squared Error to measure prediction accuracy.
 def rmse(y, p):
     return float(np.sqrt(mean_squared_error(y, p)))
 
@@ -177,7 +181,7 @@ def main(db, table, csv=None, area_unit="sqft"):
     ax[0].set_xlabel("Predicted"); ax[0].set_ylabel("Residual"); ax[0].set_title("Residuals vs Predicted")
     ax[1].hist(resid, bins=30); ax[1].set_title("Residual distribution")
     plt.tight_layout(); plt.savefig(f"{OUT}/residuals.png", dpi=150); plt.close()
-
+# Measuring the importance of each feature in the model's predictions.
     imp = permutation_importance(final, X_test, y_test, n_repeats=10, random_state=SEED, n_jobs=-1)
     order = np.argsort(imp.importances_mean)
     plt.figure(figsize=(6, 4))
@@ -189,7 +193,7 @@ def main(db, table, csv=None, area_unit="sqft"):
     joblib.dump(final, f"{OUT}/house_price_pipeline.joblib")
     print(f"\nSaved pipeline, metrics and plots in ./{OUT}/")
 
-
+# Running the main function when this Python file is executed directly.
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default="houses.db")
