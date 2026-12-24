@@ -1,5 +1,4 @@
-"""
-Prepare Lahore data from zameen-updated.csv  ->  lahore_data.csv
+"""Prepare Lahore data from zameen-updated.csv  ->  lahore_data.csv
 Run:  py prepare_lahore.py
 """
 import pandas as pd
