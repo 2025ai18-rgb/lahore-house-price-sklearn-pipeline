@@ -1,6 +1,13 @@
+# Web application
 streamlit
+
+# Data processing
 pandas
 numpy
+
+# Machine learning and model saving
 scikit-learn==1.9.1
 joblib
+
+# Data visualization
 matplotlib
