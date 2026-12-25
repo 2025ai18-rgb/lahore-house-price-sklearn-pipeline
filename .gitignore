@@ -1,8 +1,13 @@
+# Python cache files
 __pycache__/
 *.py[cod]
+
+# Virtual environments
 .venv/
 venv/
+
+# System files
 .DS_Store
 
-# big raw dataset (download it from the Kaggle link in the README)
+# Big raw dataset (download it from the Kaggle link in the README)
 zameen-updated.csv
