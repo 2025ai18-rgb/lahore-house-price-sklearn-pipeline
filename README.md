@@ -1,6 +1,6 @@
 # Lahore House Price Prediction: scikit-learn ML Pipeline (Project 2)
 
-**Live web app:** [Lahore House Price Predictor](https://lahore-house-price-sklearn-pipeline-nu75hzcysegcempra3cos2.streamlit.app/)
+**Live web app:** [Lahore House Price Predictor](https://lahore-house-price-sklearn-pipeline-bewjejspwnh5zi9pcxa3um.streamlit.app/)
 
 An end-to-end scikit-learn pipeline that predicts the sale price (PKR) of houses in Lahore.
 It combines preprocessing and a model in one `Pipeline`, uses cross-validated hyperparameter
